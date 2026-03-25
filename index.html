@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Maria 💖</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+body {
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  overflow: hidden;
+}
+
+.heart {
+  position: fixed;
+  animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(100vh); opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center px-4">
+
+<div class="bg-white shadow-2xl rounded-2xl p-6 sm:p-8 max-w-md w-full text-center">
+
+<h1 class="text-3xl sm:text-4xl font-extrabold text-pink-500 mb-4">
+🎂 Happy Birthday Maria 💖 🎂
+</h1>
+
+<p id="message" class="text-lg text-gray-700 mb-6"></p>
+
+<div class="text-5xl mb-6">🎉🎈🎁</div>
+
+<button onclick="nextStep()" 
+class="mt-4 px-6 py-3 bg-pink-500 text-white rounded-xl shadow hover:bg-pink-600 transition">
+Tap for Surprise 🎊
+</button>
+
+<p id="secret" class="hidden text-pink-600 mt-4 font-semibold">
+💖 You are my everything 💖
+</p>
+
+</div>
+
+<audio id="bgMusic" src="https://www.bensound.com/bensound-music/bensound-happyrock.mp3"></audio>
+
+<script>
+let step = 0;
+
+const messages = [
+"Today is all about you, Maria 💕",
+"Tumi amar jonne onekkk onkkk beshi special 🥺💖",
+"Tumi eto cute j ami ar ki bolbo ☺️",
+"Ami chai tumi sob somoy emn i happy thako 🌸",
+"Happy Birthday once again, amar favourite person 💝"
+];
+
+function typeText(text) {
+let i = 0;
+document.getElementById("message").innerHTML = "";
+
+let typing = setInterval(() => {
+  document.getElementById("message").innerHTML += text.charAt(i);
+  i++;
+  if (i >= text.length) clearInterval(typing);
+}, 40);
+}
+
+function nextStep() {
+document.getElementById("bgMusic").play();
+
+if (step < messages.length) {
+  typeText(messages[step]);
+
+  confetti({
+    particleCount: 120,
+    spread: 80,
+    origin: { y: 0.6 }
+  });
+
+  step++;
+} else {
+  setTimeout(() => {
+    typeText("I love you so much my treasure 💖🥰");
+
+    confetti({
+      particleCount: 200,
+      spread: 120
+    });
+  }, 1000);
+}
+}
+
+typeText("Click the button for a surprise Maria 🎁");
+
+setInterval(() => {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (Math.random() * 20 + 20) + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 5000);
+}, 500);
+
+let timer;
+
+document.body.addEventListener("mousedown", () => {
+  timer = setTimeout(() => {
+    document.getElementById("secret").classList.remove("hidden");
+  }, 1500);
+});
+
+document.body.addEventListener("mouseup", () => {
+  clearTimeout(timer);
+});
+</script>
+
+</body>
+</html>
